@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Header,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
+import { AllowBodyToken } from '../auth/decorators/allow-body-token.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import type { JwtPayload } from '../auth/jwt-payload';
@@ -39,5 +49,26 @@ export class ProductsController {
     @CurrentUser() user: JwtPayload,
   ): Promise<ProductView> {
     return this.productsService.update(id, dto, user.username);
+  }
+
+  @Roles(UserRole.ADMIN)
+  @Delete(':id')
+  remove(@Param('id', ProductIdPipe) id: number): Promise<{ message: string }> {
+    return this.productsService.remove(id);
+  }
+
+  /**
+   * NO RECOMENDADO: un GET no debería modificar datos. Se mantiene porque lo
+   * define el enunciado; el front usa DELETE. Exige token y rol admin igual.
+   */
+  @Roles(UserRole.ADMIN)
+  @AllowBodyToken()
+  @Get(':id/delete')
+  @Header('Cache-Control', 'no-store')
+  @Header('Deprecation', 'true')
+  removeByGet(
+    @Param('id', ProductIdPipe) id: number,
+  ): Promise<{ message: string }> {
+    return this.productsService.remove(id);
   }
 }

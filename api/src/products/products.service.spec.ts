@@ -34,6 +34,7 @@ function setup({ upcOwner = null as Product | null, belongs = true } = {}) {
     existsBy: jest.fn().mockResolvedValue(true),
     insert: jest.fn().mockResolvedValue({ identifiers: [{ id: 1 }] }),
     update: jest.fn().mockResolvedValue({ affected: 1 }),
+    delete: jest.fn().mockResolvedValue({ affected: 1 }),
   };
   const subcategories = { existsBy: jest.fn().mockResolvedValue(belongs) };
   const service = new ProductsService(
@@ -130,5 +131,14 @@ describe('ProductsService', () => {
     await expect(service.update(9, valid, 'a')).rejects.toThrow(
       NotFoundException,
     );
+  });
+});
+
+describe('eliminación', () => {
+  it('responde 404 si el producto no existe', async () => {
+    const { service, products } = setup();
+    products.delete.mockResolvedValue({ affected: 0 });
+
+    await expect(service.remove(9)).rejects.toThrow(NotFoundException);
   });
 });

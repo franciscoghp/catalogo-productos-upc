@@ -96,6 +96,12 @@ export class ProductsService {
     return this.findOne(id);
   }
 
+  async remove(id: number): Promise<{ message: string }> {
+    const { affected } = await this.products.delete(id);
+    if (!affected) throw this.notFound(id);
+    return { message: `Producto ${id} eliminado` };
+  }
+
   private async assertClassification({
     categoryCode,
     subCategoryCode,
