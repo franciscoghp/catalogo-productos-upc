@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { UpcCode } from "@/components/UpcCode";
+import { clearFlash, peekFlash } from "@/lib/flash";
+import { useSession } from "@/lib/session";
 import type { Product } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
@@ -19,6 +21,10 @@ const COLUMNS = [
 export default function ProductsPage() {
   const { data: products, error } = useApi<Product[]>("/products");
   const [onlyReview, setOnlyReview] = useState(false);
+  const [success] = useState(peekFlash);
+  const isAdmin = useSession()?.role === "admin";
+
+  useEffect(clearFlash, []);
 
   if (error) return <p className="alert-error">{error}</p>;
   if (!products) return <p className="text-sm">Cargando productos…</p>;
@@ -28,7 +34,19 @@ export default function ProductsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Productos</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-xl font-semibold">Productos</h1>
+        {isAdmin && (
+          <Link href="/products/new" className="btn btn-primary">
+            Nuevo producto
+          </Link>
+        )}
+      </div>
+      {success && (
+        <p role="status" className="alert-success">
+          {success}
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="text-slate-600">
           {visible.length} de {products.length} productos
@@ -82,6 +100,14 @@ export default function ProductsPage() {
                   <Link href={`/products/${product.id}`} className="link">
                     Ver
                   </Link>
+                  {isAdmin && (
+                    <Link
+                      href={`/products/${product.id}/edit`}
+                      className="link ml-3"
+                    >
+                      Editar
+                    </Link>
+                  )}
                 </td>
               </tr>
             ))}
