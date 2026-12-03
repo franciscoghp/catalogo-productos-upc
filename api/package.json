@@ -18,7 +18,8 @@
     "test:cov": "jest --coverage",
     "migration:generate": "npm run build && typeorm -d dist/database/data-source.js migration:generate src/database/migrations/Migration --pretty",
     "migration:run": "npm run build && typeorm -d dist/database/data-source.js migration:run",
-    "migration:revert": "npm run build && typeorm -d dist/database/data-source.js migration:revert"
+    "migration:revert": "npm run build && typeorm -d dist/database/data-source.js migration:revert",
+    "load": "npm run build && node dist/load/cli.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -26,6 +27,7 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/typeorm": "^11.0.3",
+    "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "csv-parse": "^7.0.3",

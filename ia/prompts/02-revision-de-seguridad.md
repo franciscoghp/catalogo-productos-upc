@@ -35,3 +35,9 @@ cual es el problema bien explicado de la solucion recomendada (s11) ?, y no debe
 ```
 en el pdf dice que se debe guardar en el locaStorage para mantener la sesion , en que otra forma dices tu para mantenerla abierta y olvidarnos del locaStorage  ? podemos hacer lo que recomiendas pero dime cual es la mejor manera porfavor la de cookie? . Esas etiquetar o marcas me parece bien, pero respondeme donde se van a ver (back y/o front) esas etiquetas o marcas ?   Son 23 pasos no ?     lo unico que no entendi bien fue lo de "Y si en la defensa te piden "ahora el 104 debe rechazarse", cambias una función.", cuales flechas ?
 ```
+
+## Comportamiento de la recarga
+
+```
+si s11 la que recomiendas, ok. que son las "las reglas que comparan filas" ? Un producto editado conserva la edición. Si , "Un producto eliminado no reaparece." bueno si alguien mas vuelve a cargar un producto en el futuro que ya habia sido eliminado, porque no lo cargariamos? creo que ahi hay que cargarlo si no esta en la DB y ya,
+```

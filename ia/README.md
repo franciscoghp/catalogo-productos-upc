@@ -36,3 +36,4 @@
 | Categoría en el producto | Obtenerla solo a través de la subcategoría | **Modificado**: columna propia con llave foránea compuesta | Se ve directamente en el producto y la base impide incoherencias |
 | Nombres de categorías | Asignarlos, porque el CSV solo trae códigos | **Aceptado** | Listas legibles en el formulario |
 | Versión de TypeORM | 0.3 y no la 1.x | Elegida por la IA | Estable con NestJS 11 y conocida |
+| Recarga tras eliminar | Un producto eliminado no reaparece | **Modificado**: si no está en la base, se vuelve a crear | El CSV es la fuente oficial y la carga debe incluir todas sus filas |
