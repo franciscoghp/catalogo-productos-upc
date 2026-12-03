@@ -17,3 +17,9 @@
 - Insertar `BEB` con `LAC-LEC`: rechazado por la llave foránea.
 - Repetir un UPC: rechazado por la restricción única.
 - Dos productos sin UPC: permitido.
+
+## Lectura y limpieza (`api/src/load/`)
+
+El CSV se lee con `csv-parse` conservando cada línea original. Las reglas R1 a R15 son funciones puras, separadas de la base de datos. Verificado con Jest sobre el archivo real: 120 filas, 119 productos, 3 sin UPC y 15 marcados para revisión.
+
+Además de las reglas aprobadas, la IA añadió dos salvaguardas para casos que este archivo no tiene: una fila sin categoría ni subcategoría va a `GEN` / `GEN-SIN`, y una fila imposible de interpretar se conserva en `import_rows` sin crear producto.

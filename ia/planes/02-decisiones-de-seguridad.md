@@ -21,7 +21,7 @@
 | S8 | Errores con detalle técnico | Mensaje genérico con identificador; el detalle va al log | Aceptada |
 | S9 | Aceptar peticiones desde cualquier origen | La IA propuso limitar orígenes. Se sigue el PDF: `CORS_ORIGIN=*` por defecto, restringible. El token no viaja en cookies, así que otra web no puede usar la sesión | Cambiada: se sigue el PDF |
 | S10 | El front envía los campos de auditoría | Los asigna el servidor; los enviados se aceptan y se ignoran | Aceptada |
-| S11 | Token en `localStorage` | Se mantiene, con expiración y sin HTML sin escapar. La alternativa es una cookie `httpOnly` en lugar de `localStorage` | Propuesta |
+| S11 | Token en `localStorage` | Se mantiene como pide el PDF, con expiración y sin HTML sin escapar. Para producción: cookie `httpOnly` en lugar de `localStorage`, que aquí chocaría con el token en `Authorization` y el CORS abierto | Aceptada |
 
 ## Eliminación: opciones que se evaluaron
 

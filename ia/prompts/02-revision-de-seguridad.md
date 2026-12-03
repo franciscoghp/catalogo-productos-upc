@@ -25,3 +25,13 @@ ya vi, sera que documentamos esa regla 3 en el /ia ? listo el S2 aceptado entonc
 ```
 lo del cors, creo que podemos hacerle caso y aceptar peticiones desde cualquier origen para no tener problemas de conexión con el Front, que opinas ? s4 correcto, nadie puede leer las contraseñas, hay que usar hash, s5 correcto, solamente credenciales invalidas, s7, respoecto a los token quiero que todos los endpoints los manejen de una unica manera, en Authorization es lo mejor, si el API lo acepta en el body puede ser pero condicional, s9 ya te lo escribi de primero, y s11 creo que esta bien que token se guarde en el localStorag, no hay riesgos con eso? podriamos hacerlo con ambos localStorage y httpOnly, no crees ? todo lo que estamos cambiando lo estas docum,entando no ? para la defensa ? Si me gustaria que la categoria del prodcuto se vea en el producto, se ve mas limpio asi, me gusta tu porpuesta de los nombres de las categotias y subcategorias,
 ```
+
+## Dudas sobre localStorage, productos sin UPC y el paso de limpieza
+
+```
+cual es el problema bien explicado de la solucion recomendada (s11) ?, y no debemos proponer algo respecto a los que no tienen UPC ? Como probamos que no se repita las siguientes compilaciones ? Te pedi que me explicaras mejor el S11 para confirmarte , me gustaria hacer lo que pide el pdf pero si es muy riesgoso y poco recomendable no, que tan critico es en el localstorage , explicame s11, Token en el body: ¿te sirven las condiciones (solo sin header, solo en crear, editar y eliminar, y apagable)? Si me gusta eso. son las 4:17 vzla, Los nombres de categorias y subcategorias me gustam, aceptado, explicame mejor otra vez que te refiers con "parser real", "sin base de datos", no entendi muy bien esa oracione "Voy a escribir la lectura del archivo con un parser real, conservando cada línea cruda, y las reglas R1 a R15 como funciones puras, sin base de datos, para que sean fáciles de probar, explicar y cambiar en vivo. Incluirá sus pruebas con Jest, lo que ya adelanta parte de la HU-E1."
+```
+
+```
+en el pdf dice que se debe guardar en el locaStorage para mantener la sesion , en que otra forma dices tu para mantenerla abierta y olvidarnos del locaStorage  ? podemos hacer lo que recomiendas pero dime cual es la mejor manera porfavor la de cookie? . Esas etiquetar o marcas me parece bien, pero respondeme donde se van a ver (back y/o front) esas etiquetas o marcas ?   Son 23 pasos no ?     lo unico que no entendi bien fue lo de "Y si en la defensa te piden "ahora el 104 debe rechazarse", cambias una función.", cuales flechas ?
+```

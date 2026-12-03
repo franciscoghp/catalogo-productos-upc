@@ -56,3 +56,10 @@ Resultado esperado: 119 productos.
 21. Salud y healthcheck (HU-E2)
 22. README
 23. Cierre de la documentación de IA
+
+## Productos que quedan sin UPC (101, 103 y 104): aprobado
+
+- No se inventan códigos.
+- La API devuelve las observaciones de cada producto y el resumen de la carga las lista.
+- El front muestra "Sin UPC", la etiqueta "Por revisar", los motivos en el detalle y un filtro. Admin y manager lo ven; solo el admin corrige.
+- Al editar se exige un UPC válido y único; al guardar se quita la marca y la fila original sigue en `import_rows`.
