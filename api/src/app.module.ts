@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { AllExceptionsFilter } from './common/all-exceptions.filter';
 import { ENV_FILE_PATH } from './config/env';
 import { CategoriesModule } from './categories/categories.module';
+import { ProductsModule } from './products/products.module';
 import { DatabaseModule } from './database/database.module';
 import { LoadModule } from './load/load.module';
 
@@ -14,6 +15,7 @@ import { LoadModule } from './load/load.module';
     DatabaseModule,
     AuthModule,
     LoadModule,
+    ProductsModule,
     CategoriesModule,
   ],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
