@@ -31,3 +31,8 @@
 | Diseño inseguro del PDF | Seguirlo al pie de la letra y documentar riesgos (instrucción inicial) | **Cambiado**: implementar la alternativa segura y mantener compatibilidad donde no abra un agujero | Las historias las redactó un Product Owner no técnico y se pide aplicar criterio técnico. Ver [decisiones de seguridad](planes/02-decisiones-de-seguridad.md) |
 | Expiración del token | No expirar, como dice el PDF | **Cambiado**: expira en 8 horas, configurable | Un token robado no debe servir para siempre |
 | Secreto del JWT | Aceptar el que envía el front | **Descartado** | Cualquiera podría firmarse un token de administrador |
+| Contraseñas | Hash con bcrypt y mensaje de login único | **Aceptado** | Nadie debe poder leer contraseñas ni averiguar qué usuarios existen |
+| CORS | Limitar al origen del front | **Descartado**: cualquier origen, configurable | Lo pide el PDF y el token no viaja en cookies |
+| Categoría en el producto | Obtenerla solo a través de la subcategoría | **Modificado**: columna propia con llave foránea compuesta | Se ve directamente en el producto y la base impide incoherencias |
+| Nombres de categorías | Asignarlos, porque el CSV solo trae códigos | **Aceptado** | Listas legibles en el formulario |
+| Versión de TypeORM | 0.3 y no la 1.x | Elegida por la IA | Estable con NestJS 11 y conocida |

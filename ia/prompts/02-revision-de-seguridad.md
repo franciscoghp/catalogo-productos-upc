@@ -19,3 +19,9 @@ claro es que lo del login es horrible, lo del delete una sola vez lo vi y tampoc
 ```
 ya vi, sera que documentamos esa regla 3 en el /ia ? listo el S2 aceptado entonces, anda de secretos desprotegidos, es una locura, s3 ok, me gusta s8 de errores , si ok, sobre s9 en donde hablan en el pdf del cors abierto ? en ningun lado veo eso, s10 ok ok
 ```
+
+## Cierre de las decisiones de seguridad y modelo
+
+```
+lo del cors, creo que podemos hacerle caso y aceptar peticiones desde cualquier origen para no tener problemas de conexión con el Front, que opinas ? s4 correcto, nadie puede leer las contraseñas, hay que usar hash, s5 correcto, solamente credenciales invalidas, s7, respoecto a los token quiero que todos los endpoints los manejen de una unica manera, en Authorization es lo mejor, si el API lo acepta en el body puede ser pero condicional, s9 ya te lo escribi de primero, y s11 creo que esta bien que token se guarde en el localStorag, no hay riesgos con eso? podriamos hacerlo con ambos localStorage y httpOnly, no crees ? todo lo que estamos cambiando lo estas docum,entando no ? para la defensa ? Si me gustaria que la categoria del prodcuto se vea en el producto, se ve mas limpio asi, me gusta tu porpuesta de los nombres de las categotias y subcategorias,
+```

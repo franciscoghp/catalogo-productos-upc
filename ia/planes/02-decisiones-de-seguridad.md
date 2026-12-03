@@ -1,4 +1,4 @@
-# Decisiones de seguridad
+| S11 | Token en `localStorage` | Se mantiene, con expiración y sin HTML sin escapar. La alternativa es una cookie `httpOnly` en lugar de `localStorage` | Propuesta || S9 | Aceptar peticiones desde cualquier origen | Se sigue el PDF: `CORS_ORIGIN=*` por defecto, restringible. El token no viaja en cookies, así que otra web no puede usar la sesión | Cambiada: se sigue el PDF || S7 | Token en el body | Todos los endpoints usan `Authorization`. El body es un respaldo: solo sin header, solo en crear, editar y eliminar, y apagable con `ALLOW_BODY_TOKEN=false` | Aceptada (condiciones propuestas por la IA) || S5 | El 401 indica si falló el usuario o la contraseña | Mensaje único "Credenciales inválidas" | Aceptada || S4 | Contraseñas legibles en la base | Hash con bcrypt; soporte restablece en lugar de leer | Aceptada |# Decisiones de seguridad
 
 ## Cómo cambió el enfoque
 
@@ -29,3 +29,7 @@
 - Se planteó usar solo DELETE.
 - Se consideró dejar solo el GET del PDF.
 - Con el nuevo enfoque quedó S6.
+
+## localStorage y cookie a la vez
+
+Se preguntó si convenía usar ambos. La IA lo desaconsejó: la copia en `localStorage` sigue expuesta a XSS y la cookie añade riesgo de CSRF, en especial con la eliminación por GET.
