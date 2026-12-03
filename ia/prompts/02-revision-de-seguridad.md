@@ -41,3 +41,9 @@ en el pdf dice que se debe guardar en el locaStorage para mantener la sesion , e
 ```
 si s11 la que recomiendas, ok. que son las "las reglas que comparan filas" ? Un producto editado conserva la edición. Si , "Un producto eliminado no reaparece." bueno si alguien mas vuelve a cargar un producto en el futuro que ya habia sido eliminado, porque no lo cargariamos? creo que ahi hay que cargarlo si no esta en la DB y ya,
 ```
+
+## Ritmo de trabajo
+
+```
+a este ritmo a que hora crees que terminemos ? si me da chance de salir unas 2h o mejor no salgo ? sigue 7 y 8, me gustaria que hicieramos todo lo mas rapido pero optimo posible
+```

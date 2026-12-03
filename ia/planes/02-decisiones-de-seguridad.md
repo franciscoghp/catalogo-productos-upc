@@ -33,3 +33,11 @@
 ## localStorage y cookie a la vez
 
 Se preguntó si convenía usar ambos. La IA lo desaconsejó: la copia en `localStorage` sigue expuesta a XSS y la cookie añade riesgo de CSRF, en especial con la eliminación por GET.
+
+## Login implementado
+
+`POST /auth/login` y, como no recomendado, `GET /auth/login` (responde con `Deprecation: true`). Si el usuario no existe se compara igualmente contra un hash ficticio, para que ambos fallos tarden parecido.
+
+### Error de la IA detectado por las pruebas
+
+La IA instaló `@nestjs/config` 12 y lo dio por compatible al ver solo sus dependencias declaradas. Es un paquete solo ESM: Jest no podía cargarlo. Se bajó a la versión 4.
