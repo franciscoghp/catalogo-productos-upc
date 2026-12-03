@@ -1,3 +1,5 @@
+import { clearToken, getToken } from "./session";
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 
 export class ApiError extends Error {
@@ -12,7 +14,6 @@ export class ApiError extends Error {
 interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
-  token?: string;
 }
 
 interface ErrorBody {
@@ -29,8 +30,9 @@ function describe({ message, errorId }: ErrorBody, status: number): string {
 /** Única puerta de salida hacia la API. El token viaja en Authorization. */
 export async function apiFetch<T>(
   path: string,
-  { method = "GET", body, token }: RequestOptions = {},
+  { method = "GET", body }: RequestOptions = {},
 ): Promise<T> {
+  const token = getToken();
   const headers: Record<string, string> = {};
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -49,6 +51,8 @@ export async function apiFetch<T>(
 
   const data: unknown = await response.json().catch(() => ({}));
   if (!response.ok) {
+    // Token rechazado: se descarta y la interfaz vuelve al login
+    if (response.status === 401 && token) clearToken();
     throw new ApiError(
       response.status,
       describe(data as ErrorBody, response.status),
