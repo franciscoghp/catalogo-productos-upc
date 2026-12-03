@@ -9,8 +9,10 @@ import {
   Query,
 } from '@nestjs/common';
 import { AuthService, LoginResult } from './auth.service';
+import { Public } from './decorators/public.decorator';
 import { LoginDto } from './dto/login.dto';
 
+@Public()
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

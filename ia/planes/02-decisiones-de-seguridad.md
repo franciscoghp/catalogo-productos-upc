@@ -41,3 +41,13 @@ Se preguntó si convenía usar ambos. La IA lo desaconsejó: la copia en `localS
 ### Error de la IA detectado por las pruebas
 
 La IA instaló `@nestjs/config` 12 y lo dio por compatible al ver solo sus dependencias declaradas. Es un paquete solo ESM: Jest no podía cargarlo. Se bajó a la versión 4.
+
+## Guards implementados
+
+- Globales: toda ruta exige token salvo las marcadas con `@Public()` (login y carga).
+- `X-Jwt-Secret` no se lee; un token firmado con otro secreto recibe 401.
+- Respaldo del token en el body: sin header, solo en escritura (incluida la eliminación por GET) y con `ALLOW_BODY_TOKEN` distinto de `false`.
+
+### Fallo de entorno al probar
+
+Una suite de Jest falló con "heap out of memory" usando solo 47 MB. La IA comprobó que Windows tenía agotada la memoria comprometible. Las pruebas se ejecutan ahora en un solo proceso (`--runInBand`).
