@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_FILTER } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
+import { AllExceptionsFilter } from './common/all-exceptions.filter';
 import { ENV_FILE_PATH } from './config/env';
 import { DatabaseModule } from './database/database.module';
 import { LoadModule } from './load/load.module';
@@ -12,5 +14,6 @@ import { LoadModule } from './load/load.module';
     AuthModule,
     LoadModule,
   ],
+  providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
 })
 export class AppModule {}

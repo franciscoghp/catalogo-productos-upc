@@ -1,19 +1,11 @@
-import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { configureApp } from './app.setup';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
-
-  // whitelist descarta en silencio las propiedades que el DTO no declara
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      transform: true,
-      stopAtFirstError: true,
-    }),
-  );
+  configureApp(app);
   app.enableShutdownHooks();
 
   const port = app.get(ConfigService).get<number>('API_PORT', 3000);

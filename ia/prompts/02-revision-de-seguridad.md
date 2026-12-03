@@ -47,3 +47,9 @@ si s11 la que recomiendas, ok. que son las "las reglas que comparan filas" ? Un 
 ```
 a este ritmo a que hora crees que terminemos ? si me da chance de salir unas 2h o mejor no salgo ? sigue 7 y 8, me gustaria que hicieramos todo lo mas rapido pero optimo posible
 ```
+
+## Bloque de la API (pasos 9 a 13)
+
+```
+pongamos el GET login pero sin funcionar, quizas solo en el front y comentado en el back, no saldre ya. sigue 9 a 13. me parece increible esos timepos estimados sin salir, osea, casi que 3.30 horas mas trabajando? tanto ?
+```
