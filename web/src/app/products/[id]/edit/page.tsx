@@ -18,7 +18,7 @@ export default function EditProductPage() {
       <Link href="/products" className="link text-sm">
         ← Volver al listado
       </Link>
-      <h1 className="text-xl font-semibold">Editar producto</h1>
+      <h1 className="title">Editar producto</h1>
       <AdminOnly>
         {(session) => (
           <>

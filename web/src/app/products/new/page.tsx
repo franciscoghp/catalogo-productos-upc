@@ -10,7 +10,7 @@ export default function NewProductPage() {
       <Link href="/products" className="link text-sm">
         ← Volver al listado
       </Link>
-      <h1 className="text-xl font-semibold">Nuevo producto</h1>
+      <h1 className="title">Nuevo producto</h1>
       <AdminOnly>
         {(session) => <ProductForm username={session.username} />}
       </AdminOnly>

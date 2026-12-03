@@ -5,10 +5,10 @@ export function ProductDetails({ product }: { product: Product }) {
   const fields: [string, React.ReactNode][] = [
     ["Id", product.id],
     ["Id en el CSV", product.sourceId ?? "Creado en la aplicación"],
-    ["UpcDescription", product.upcDescription || <em>Sin descripción</em>],
-    ["UpcCode", <UpcCode key="upc" value={product.upcCode} />],
+    ["Upc description", product.upcDescription || <em>Sin descripción</em>],
+    ["Upc code", <UpcCode key="upc" value={product.upcCode} />],
     ["Categoría", `${product.categoryName} (${product.categoryCode})`],
-    ["SubCategoría", `${product.subCategoryName} (${product.subCategoryCode})`],
+    ["Subcategoría", `${product.subCategoryName} (${product.subCategoryCode})`],
     ["Fecha de alta", product.dateAdded ?? "—"],
     ["Agregado por", product.addedBy],
     ["Fecha de modificación", product.updatedDate ?? "—"],

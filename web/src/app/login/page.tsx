@@ -40,8 +40,12 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto mt-24 max-w-sm px-4">
-      <form onSubmit={handleSubmit} noValidate className="card space-y-4">
-        <h1 className="text-xl font-semibold">Catálogo de Productos UPC</h1>
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="card space-y-4 border-t-4 border-t-blue-800"
+      >
+        <h1 className="title">Catálogo de Productos UPC</h1>
         <div>
           <label htmlFor="username" className="label">
             Usuario

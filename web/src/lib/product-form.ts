@@ -14,12 +14,12 @@ export function validate(fields: ProductFields): FieldErrors {
   const errors: FieldErrors = {};
   const upc = fields.upcCode.trim();
 
-  if (!upc) errors.upcCode = "upcCode es obligatorio";
+  if (!upc) errors.upcCode = "Upc code es obligatorio";
   else if (!/^\d{12}$/.test(upc))
-    errors.upcCode = "upcCode debe tener exactamente 12 dígitos";
-  if (!fields.categoryCode) errors.categoryCode = "categoryCode es obligatorio";
+    errors.upcCode = "Upc code debe tener exactamente 12 dígitos";
+  if (!fields.categoryCode) errors.categoryCode = "Categoría es obligatoria";
   if (!fields.subCategoryCode)
-    errors.subCategoryCode = "subCategoryCode es obligatorio";
+    errors.subCategoryCode = "Subcategoría es obligatoria";
 
   return errors;
 }

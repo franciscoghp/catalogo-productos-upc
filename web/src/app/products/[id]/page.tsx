@@ -25,7 +25,7 @@ export default function ProductPage() {
         ← Volver al listado
       </Link>
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Detalle del producto</h1>
+        <h1 className="title">Detalle del producto</h1>
         {isAdmin && product && (
           <div className="flex items-center gap-4">
             <Link href={`/products/${product.id}/edit`} className="btn">

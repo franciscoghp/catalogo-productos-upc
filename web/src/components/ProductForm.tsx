@@ -61,7 +61,7 @@ export function ProductForm({ username, product }: Props) {
       const products = await apiFetch<Product[]>("/products");
       const owner = findByUpc(products, upcCode, product?.id);
       if (owner) {
-        setErrors({ upcCode: `El UPC ya existe (producto ${owner.id})` });
+        setErrors({ upcCode: `El Upc code ya existe (producto ${owner.id})` });
         setSaving(false);
         return;
       }
@@ -85,7 +85,7 @@ export function ProductForm({ username, product }: Props) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="card space-y-4">
-      <FormField id="upcCode" label="UpcCode *" error={errors.upcCode}>
+      <FormField id="upcCode" label="Upc code *" error={errors.upcCode}>
         <input
           id="upcCode"
           className="input font-mono"
@@ -95,7 +95,7 @@ export function ProductForm({ username, product }: Props) {
           onChange={(event) => change({ upcCode: event.target.value })}
         />
       </FormField>
-      <FormField id="upcDescription" label="UpcDescription">
+      <FormField id="upcDescription" label="Upc description">
         <input
           id="upcDescription"
           className="input"
@@ -132,7 +132,7 @@ export function ProductForm({ username, product }: Props) {
         </FormField>
         <FormField
           id="subCategoryCode"
-          label="SubCategoría *"
+          label="Subcategoría *"
           error={errors.subCategoryCode}
         >
           <select
@@ -156,16 +156,16 @@ export function ProductForm({ username, product }: Props) {
         </FormField>
       </div>
 
-      <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-2 text-sm text-slate-600">
-          Auditoría (la registra el servidor al guardar)
+      <fieldset className="audit grid gap-3 sm:grid-cols-2">
+        <legend className="px-1 text-sm font-medium text-blue-900">
+          Auditoría · se registra automáticamente al guardar
         </legend>
         {(
           [
-            ["dateAdded", "DateAdded"],
-            ["addedBy", "AddedBy"],
-            ["updatedDate", "UpdatedDate"],
-            ["modifiedBy", "ModifiedBy"],
+            ["dateAdded", "Fecha de alta"],
+            ["addedBy", "Agregado por"],
+            ["updatedDate", "Fecha de modificación"],
+            ["modifiedBy", "Modificado por"],
           ] as const
         ).map(([key, label]) => (
           <FormField key={key} id={key} label={label}>
@@ -185,7 +185,7 @@ export function ProductForm({ username, product }: Props) {
           {failure || loadError}
         </p>
       )}
-      <button type="submit" className="btn btn-primary" disabled={saving}>
+      <button type="submit" className="btn btn-success" disabled={saving}>
         {saving ? "Guardando…" : "Guardar"}
       </button>
     </form>
