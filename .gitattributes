@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# El CSV es la fuente oficial: se guarda byte a byte
+data/*.csv -text
