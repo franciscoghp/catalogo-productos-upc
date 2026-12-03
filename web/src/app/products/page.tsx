@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DeleteProductButton } from "@/components/DeleteProductButton";
 import { UpcCode } from "@/components/UpcCode";
 import { clearFlash, peekFlash } from "@/lib/flash";
 import { useSession } from "@/lib/session";
@@ -19,9 +20,10 @@ const COLUMNS = [
 ];
 
 export default function ProductsPage() {
-  const { data: products, error } = useApi<Product[]>("/products");
+  const { data: products, error, reload } = useApi<Product[]>("/products");
   const [onlyReview, setOnlyReview] = useState(false);
-  const [success] = useState(peekFlash);
+  const [success, setSuccess] = useState(peekFlash);
+  const [failure, setFailure] = useState("");
   const isAdmin = useSession()?.role === "admin";
 
   useEffect(clearFlash, []);
@@ -45,6 +47,11 @@ export default function ProductsPage() {
       {success && (
         <p role="status" className="alert-success">
           {success}
+        </p>
+      )}
+      {failure && (
+        <p role="alert" className="alert-error">
+          {failure}
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -101,12 +108,29 @@ export default function ProductsPage() {
                     Ver
                   </Link>
                   {isAdmin && (
-                    <Link
-                      href={`/products/${product.id}/edit`}
-                      className="link ml-3"
-                    >
-                      Editar
-                    </Link>
+                    <>
+                      <Link
+                        href={`/products/${product.id}/edit`}
+                        className="link ml-3"
+                      >
+                        Editar
+                      </Link>
+                      <span className="ml-3">
+                        <DeleteProductButton
+                          product={product}
+                          onDeleted={(message) => {
+                            setFailure("");
+                            setSuccess(message);
+                            reload();
+                          }}
+                          onError={(message) => {
+                            setSuccess("");
+                            setFailure(message);
+                            reload();
+                          }}
+                        />
+                      </span>
+                    </>
                   )}
                 </td>
               </tr>
