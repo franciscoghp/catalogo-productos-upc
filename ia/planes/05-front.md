@@ -11,3 +11,14 @@
 | Auditoría | El formulario la muestra y la envía; el servidor asigna sus propios valores |
 | Eliminación | Enlace en la tabla con confirmación, usando `DELETE` |
 | HU-E3 | Se implementó junto al formulario: sin ella no se cumplía bien la selección de la HU-02 |
+
+## Cambios tras la prueba manual
+
+| Observación | Cambio |
+|---|---|
+| El listado es largo | Paginación en el navegador, con la opción "Todos" porque la HU-02 pide ver todo el catálogo |
+| No se podía localizar un producto | Columna Id y buscador por Id, descripción o UPC |
+| Mensajes con nombres en camelCase | Nombres legibles en el front; la API conserva los nombres de los campos |
+| Los campos de auditoría parecen inútiles | Se mantienen porque la HU-02 pide mostrarlos y enviarlos; se presentan como información automática |
+| `confirm` del navegador | Modal propio con `<dialog>` |
+| Estilos planos | Más azul y verde |

@@ -59,3 +59,9 @@ pongamos el GET login pero sin funcionar, quizas solo en el front y comentado en
 ```
 eligirias B pero recomiendas A, como es eso ? me gusta un poco mas la A. sigue 14 a 19
 ```
+
+## Revisión manual del front y extras
+
+```
+podriamos ponerle paginacion al front. sigue 20 y 21. Para ver el 104 , no puedo identicarlo en la lista,igual ya vi los 3 sin upc, por los mensajes obligatorios "upcCode es obligatorio" el campo sin camelCase, sino algo normal ej: Upc code es obligatorio , igual categoryCode  y subCategoryCode . Los campos de auditoria si deben ser mostrados en el front ? porque yo veo que no hacen nada ahi. La confirmacion de eliminacion hazlo con un modal, no con un alert del navegador porfavor, de resto, todo lo del admin todo OK. y manager ok tambien, me falto probar a mano el  /products/new: dice que solo puede consultar., dame un ejemplo para hacerlo rapido.  Ponle un poquito mas de color verde o azul a los estilos. sigue 20 y 21
+```
