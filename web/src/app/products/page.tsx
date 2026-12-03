@@ -2,26 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DeleteProductButton } from "@/components/DeleteProductButton";
-import { UpcCode } from "@/components/UpcCode";
+import { Pagination } from "@/components/Pagination";
+import { ProductTable } from "@/components/ProductTable";
 import { clearFlash, peekFlash } from "@/lib/flash";
+import { filterProducts, paginate, PAGE_SIZES } from "@/lib/product-list";
 import { useSession } from "@/lib/session";
 import type { Product } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
-const COLUMNS = [
-  "UpcDescription",
-  "UpcCode",
-  "Categoría",
-  "SubCategoría",
-  "Fecha de alta",
-  "Fecha de modificación",
-  "Acciones",
-];
-
 export default function ProductsPage() {
   const { data: products, error, reload } = useApi<Product[]>("/products");
+  const [search, setSearch] = useState("");
   const [onlyReview, setOnlyReview] = useState(false);
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState<number>(PAGE_SIZES[1]);
   const [success, setSuccess] = useState(peekFlash);
   const [failure, setFailure] = useState("");
   const isAdmin = useSession()?.role === "admin";
@@ -31,15 +25,22 @@ export default function ProductsPage() {
   if (error) return <p className="alert-error">{error}</p>;
   if (!products) return <p className="text-sm">Cargando productos…</p>;
 
-  const pending = products.filter((product) => product.needsReview);
-  const visible = onlyReview ? pending : products;
+  const pending = products.filter((product) => product.needsReview).length;
+  const filtered = filterProducts(products, search, onlyReview);
+  const { visible, current, totalPages } = paginate(filtered, page, size);
+
+  function finishDelete(message: string, failed: boolean) {
+    setSuccess(failed ? "" : message);
+    setFailure(failed ? message : "");
+    reload();
+  }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Productos</h1>
+        <h1 className="title">Productos</h1>
         {isAdmin && (
-          <Link href="/products/new" className="btn btn-primary">
+          <Link href="/products/new" className="btn btn-success">
             Nuevo producto
           </Link>
         )}
@@ -54,97 +55,49 @@ export default function ProductsPage() {
           {failure}
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="text-slate-600">
-          {visible.length} de {products.length} productos
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <input
+          type="search"
+          aria-label="Buscar productos"
+          placeholder="Buscar por Id, descripción o UPC"
+          className="input max-w-sm"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setPage(1);
+          }}
+        />
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
             checked={onlyReview}
-            onChange={(event) => setOnlyReview(event.target.checked)}
+            onChange={(event) => {
+              setOnlyReview(event.target.checked);
+              setPage(1);
+            }}
           />
-          Solo por revisar ({pending.length})
+          Solo por revisar ({pending})
         </label>
+        <span className="text-slate-600">
+          {filtered.length} de {products.length} productos
+        </span>
       </div>
-      <div className="card overflow-x-auto p-0">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-100">
-            <tr>
-              {COLUMNS.map((column) => (
-                <th key={column} className="px-3 py-2 font-medium">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map((product) => (
-              <tr key={product.id} className="border-b border-slate-100">
-                <td className="px-3 py-2">
-                  {product.upcDescription || <em>Sin descripción</em>}{" "}
-                  {product.needsReview && (
-                    <span
-                      className="badge"
-                      title={product.observations.join(". ")}
-                    >
-                      Por revisar
-                    </span>
-                  )}
-                </td>
-                <td className="px-3 py-2">
-                  <UpcCode value={product.upcCode} />
-                </td>
-                <td className="px-3 py-2">{product.categoryName}</td>
-                <td className="px-3 py-2">{product.subCategoryName}</td>
-                <td className="px-3 py-2 whitespace-nowrap">
-                  {product.dateAdded ?? "—"}
-                </td>
-                <td className="px-3 py-2 whitespace-nowrap">
-                  {product.updatedDate ?? "—"}
-                </td>
-                <td className="px-3 py-2">
-                  <Link href={`/products/${product.id}`} className="link">
-                    Ver
-                  </Link>
-                  {isAdmin && (
-                    <>
-                      <Link
-                        href={`/products/${product.id}/edit`}
-                        className="link ml-3"
-                      >
-                        Editar
-                      </Link>
-                      <span className="ml-3">
-                        <DeleteProductButton
-                          product={product}
-                          onDeleted={(message) => {
-                            setFailure("");
-                            setSuccess(message);
-                            reload();
-                          }}
-                          onError={(message) => {
-                            setSuccess("");
-                            setFailure(message);
-                            reload();
-                          }}
-                        />
-                      </span>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {visible.length === 0 && (
-              <tr>
-                <td colSpan={COLUMNS.length} className="px-3 py-6 text-center">
-                  No hay productos para mostrar
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <ProductTable
+        products={visible}
+        isAdmin={isAdmin}
+        onDeleted={(message) => finishDelete(message, false)}
+        onError={(message) => finishDelete(message, true)}
+      />
+      <Pagination
+        current={current}
+        totalPages={totalPages}
+        size={size}
+        onPage={setPage}
+        onSize={(next) => {
+          setSize(next);
+          setPage(1);
+        }}
+      />
     </div>
   );
 }
