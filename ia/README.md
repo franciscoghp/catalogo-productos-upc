@@ -19,6 +19,8 @@
 | [prompts/](prompts/) | Extractos literales de los prompts usados |
 | [planes/](planes/) | Plan de trabajo, reglas de limpieza del CSV y decisiones de seguridad |
 
+La [verificación final](planes/07-verificacion-y-cierre.md) recoge la instalación desde cero, los cambios respecto al plan y los errores de la IA que se detectaron.
+
 ## Qué aceptamos, modificamos y descartamos
 
 | Tema | Propuesta de la IA | Decisión | Por qué |
