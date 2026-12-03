@@ -53,3 +53,9 @@ a este ritmo a que hora crees que terminemos ? si me da chance de salir unas 2h 
 ```
 pongamos el GET login pero sin funcionar, quizas solo en el front y comentado en el back, no saldre ya. sigue 9 a 13. me parece increible esos timepos estimados sin salir, osea, casi que 3.30 horas mas trabajando? tanto ?
 ```
+
+## Login por GET y bloque del front
+
+```
+eligirias B pero recomiendas A, como es eso ? me gusta un poco mas la A. sigue 14 a 19
+```

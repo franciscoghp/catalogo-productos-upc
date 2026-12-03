@@ -51,3 +51,7 @@ La IA instaló `@nestjs/config` 12 y lo dio por compatible al ver solo sus depen
 ### Fallo de entorno al probar
 
 Una suite de Jest falló con "heap out of memory" usando solo 47 MB. La IA comprobó que Windows tenía agotada la memoria comprometible. Las pruebas se ejecutan ahora en un solo proceso (`--runInBand`).
+
+## Se evaluó apagar el login por GET
+
+Se propuso dejarlo sin funcionar. La IA advirtió que el enunciado lo exige en la definición de terminado de la HU-03 y planteó tres opciones. Su respuesta fue contradictoria (recomendaba una y decía preferir otra) y se le pidió aclararlo. Decisión: se mantiene funcionando, marcado como no recomendado; el front usa solo POST.
