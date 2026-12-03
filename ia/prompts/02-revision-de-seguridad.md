@@ -75,3 +75,11 @@ continua porfavor
 ```
 sigue 22 y 23, y puedes borrar la base. Que tiene mas valor para ellos node o docker?
 ```
+
+## Archivo .env y versiones de Node
+
+```
+si me pidieron que incluuera el .env ? tu sabes que ese no se sube , ya lei que si djeron que lo subiera pero tengo que resaltar que es una una tecnica nada recomendable. DOnde dicen >=20, muestramelo ? dice solo Node.js 20 LTS o 22 LTS.
+```
+
+Resultado: el README advierte que versionar el `.env` no es recomendable y declara Node 20 LTS o 22 LTS, comprobados en contenedores.

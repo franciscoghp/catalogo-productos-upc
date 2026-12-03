@@ -13,10 +13,12 @@ Historias implementadas: HU-01 a HU-04 y los extras HU-E1, HU-E2 y HU-E3.
 ## Requisitos
 
 - Docker con Compose v2
-- Node.js 20.12 o superior (desarrollado con Node 24; la imagen Docker de la API usa Node 22)
+- Node.js 20 LTS (20.12 o superior) o 22 LTS, con npm. Comprobado con 20 y 22; desarrollado con 24. La imagen Docker de la API usa Node 22
 - Puertos 3000, 3001 y 5432 libres
 
 El archivo `.env` está incluido: no hay que configurar nada.
+
+> **Advertencia: subir el `.env` al repositorio es una práctica nada recomendable.** Se hace únicamente porque el enunciado lo pide, para evaluar sin configurar. Solo contiene valores de prueba. En un proyecto real el `.env` va en `.gitignore`, se publica un `.env.example` sin secretos y los secretos se guardan en un gestor de secretos.
 
 ## Levantar el proyecto
 
@@ -199,8 +201,7 @@ El enunciado indica que las historias las redactó un perfil no técnico y que s
 | Aceptar cualquier origen | Cualquier web puede llamar a la API | **Implementado como se pide** (`*`). El token no viaja en cookies | `CORS_ORIGIN` con la lista del front |
 | El front envía autores y fechas | Se pueden falsear | El formulario los muestra y envía; **los asigna el servidor** | Historial de cambios |
 | Carga sin token | Cualquiera puede ejecutarla | Implementado como se pide | Restringirla a admin o dejar solo el comando |
-
-El archivo `.env` se versiona porque el enunciado lo pide; contiene valores de prueba. En un proyecto real no se subiría.
+| Subir el `.env` al repositorio | Los secretos quedan públicos y en el historial de Git. **Nada recomendable** | **Implementado como se pide**, solo con valores de prueba | `.env` en `.gitignore`, gestor de secretos y rotación de cualquier secreto publicado |
 
 ### Datos del CSV
 
