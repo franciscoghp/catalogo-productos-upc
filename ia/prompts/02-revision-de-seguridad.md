@@ -83,3 +83,11 @@ si me pidieron que incluuera el .env ? tu sabes que ese no se sube , ya lei que 
 ```
 
 Resultado: el README advierte que versionar el `.env` no es recomendable y declara Node 20 LTS o 22 LTS, comprobados en contenedores.
+
+## Ensayo general antes de entregar
+
+```
+ok y porque no estaba instalado Jest  ? eso no le pasara a ellos ? tengo queestar totalmente seguro.
+```
+
+Resultado: la sección de pruebas del README no incluía `npm ci`; quien usara solo la API en Docker no tendría Jest instalado. Se añadió y se comprobó en un clon nuevo.

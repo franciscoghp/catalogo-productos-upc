@@ -149,6 +149,7 @@ Cuerpo para crear o editar:
 
 ```bash
 cd api
+npm ci                   # instala Jest; necesario aunque la API corra en Docker
 npm test                 # pruebas con Jest
 npm run test:cov         # con cobertura
 ```
