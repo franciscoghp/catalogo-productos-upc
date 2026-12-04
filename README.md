@@ -22,41 +22,57 @@ El archivo `.env` está incluido: no hay que configurar nada.
 
 ## Levantar el proyecto
 
+Los bloques se pueden copiar y pegar en orden.
+
 ### 1. Base de datos
 
 ```bash
-docker compose up -d
-docker compose ps        # "db" debe aparecer como healthy
+git clone https://github.com/franciscoghp/catalogo-productos-upc.git
+cd catalogo-productos-upc
+docker compose up -d --wait
+docker compose ps
 ```
 
+`--wait` espera a que la base esté lista: `db` debe aparecer como `healthy`.
+
 ### 2. API y carga inicial
+
+En la misma terminal:
 
 ```bash
 cd api
 npm ci
-npm run load             # crea las tablas, carga el CSV y los usuarios
-npm run start:prod       # http://localhost:3000
+npm run load
+npm run start:prod
 ```
 
-### 3. Front (en otra terminal)
+`npm run load` crea las tablas, carga el CSV y los usuarios. La API queda en http://localhost:3000.
+
+### 3. Front
+
+En otra terminal, abierta en la misma carpeta donde se clonó:
 
 ```bash
-cd web
+cd catalogo-productos-upc/web
 npm ci
 npm run build
-npm start                # http://localhost:3001
+npm start
 ```
+
+El front queda en http://localhost:3001.
 
 Para desarrollar: `npm run start:dev` en `api/` y `npm run dev` en `web/`.
 
 ### Alternativa: API en Docker
 
+Sustituye al paso 2. Desde la carpeta `catalogo-productos-upc`, después del paso 1:
+
 ```bash
-docker compose --profile app up -d --build       # base de datos y API, con healthcheck
+docker compose --profile app up -d --build --wait
 curl -X POST http://localhost:3000/load
 ```
 
-Después se levanta el front como en el paso 3.
+Levanta la base y la API con healthcheck, y ejecuta la carga. Después se levanta el front como en el paso 3.
 
 ## Carga inicial
 
@@ -147,12 +163,16 @@ Cuerpo para crear o editar:
 
 ## Pruebas
 
+Desde la carpeta `catalogo-productos-upc`:
+
 ```bash
 cd api
-npm ci                   # instala Jest; necesario aunque la API corra en Docker
-npm test                 # pruebas con Jest
-npm run test:cov         # con cobertura
+npm ci
+npm test
+npm run test:cov
 ```
+
+`npm ci` instala Jest y es necesario aunque la API corra en Docker. `test:cov` añade la cobertura.
 
 Cubren las reglas de limpieza del CSV, campos obligatorios, UPC único, login, permisos por rol y salud. No necesitan base de datos.
 

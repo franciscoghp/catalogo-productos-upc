@@ -91,3 +91,12 @@ ok y porque no estaba instalado Jest  ? eso no le pasara a ellos ? tengo queesta
 ```
 
 Resultado: la sección de pruebas del README no incluía `npm ci`; quien usara solo la API en Docker no tendría Jest instalado. Se añadió y se comprobó en un clon nuevo.
+
+## Pasos del README para copiar y pegar
+
+```
+mejor separame base de datos de api porfavor, dejala 1. Base de datos
+ y 2. API y carga inicial como ya la tenemos pero con las respectivas correciones que acabas de hacer y subela
+```
+
+Resultado: los pasos incluyen el clonado y las carpetas, sin comentarios dentro de los comandos y con `--wait` para esperar a la base.
